@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moyo Automation — Garage Door Experts | Cape Town</title>
+    <meta name="description" content="Professional garage door repairs, installations, and automation in Cape Town. Licensed, fast, and affordable. Get a free quote today.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a1a2e;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: #fff; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: background .3s, box-shadow .3s, padding .3s;
+        }
+        nav.scrolled {
+            background: rgba(26,26,46,0.97);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            padding: .7rem 2rem;
+        }
+        .nav-logo { display: flex; align-items: baseline; gap: 6px; }
+        .nav-logo .moyo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.5rem; color: #d4a843; }
+        .nav-logo .auto { font-weight: 400; font-size: 1.1rem; color: #fff; letter-spacing: 2px; text-transform: uppercase; }
+        .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+        .nav-links a {
+            color: #ccc; font-size: .9rem; font-weight: 500; letter-spacing: .5px;
+            transition: color .2s;
+        }
+        .nav-links a:hover { color: #d4a843; }
+        .nav-cta {
+            background: #d4a843 !important; color: #1a1a2e !important;
+            padding: .55rem 1.2rem; border-radius: 6px; font-weight: 600 !important;
+            transition: transform .2s, box-shadow .2s !important;
+        }
+        .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(212,168,67,0.3); }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px;
+        }
+        .hamburger span { width: 25px; height: 2px; background: #fff; border-radius: 2px; transition: .3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .mobile-menu {
+            display: none; position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+            background: #16213e; z-index: 999; padding: 5rem 2rem 2rem;
+            transition: right .3s ease;
+        }
+        .mobile-menu.open { right: 0; }
+        .mobile-menu a {
+            display: block; padding: 1rem 0; color: #ccc; font-size: 1rem; font-weight: 500;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: color .2s, padding-left .2s;
+        }
+        .mobile-menu a:hover { color: #d4a843; padding-left: .5rem; }
+        .mobile-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 998;
+        }
+        .mobile-overlay.show { display: block; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 8rem 1.5rem 4rem; position: relative; overflow: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: repeating-linear-gradient(
+                45deg, transparent, transparent 40px,
+                rgba(212,168,67,0.02) 40px, rgba(212,168,67,0.02) 80px
+            );
+        }
+        .hero-glow {
+            position: absolute; width: 500px; height: 500px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(212,168,67,0.08) 0%, transparent 70%);
+            top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 750px; }
+        .hero-badge {
+            display: inline-block; padding: .4rem 1rem; border: 1px solid rgba(212,168,67,0.3);
+            border-radius: 50px; font-size: .8rem; color: #d4a843; margin-bottom: 1.5rem;
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin-bottom: 1.2rem;
+        }
+        .hero h1 span { color: #d4a843; }
+        .hero p { font-size: 1.1rem; color: #aaa; max-width: 600px; margin: 0 auto 2rem; }
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+        .btn-gold {
+            background: #d4a843; color: #1a1a2e; padding: .8rem 2rem; border-radius: 8px;
+            font-weight: 600; font-size: .95rem; border: none; cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,168,67,0.35); }
+        .btn-whatsapp {
+            background: #25d366; color: #fff; padding: .8rem 2rem; border-radius: 8px;
+            font-weight: 600; font-size: .95rem; border: none; cursor: pointer;
+            display: inline-flex; align-items: center; gap: .5rem;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.3); }
+        .trust-row {
+            display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+            font-size: .8rem; color: #777; margin-top: .5rem;
+        }
+        .trust-row span { display: flex; align-items: center; gap: .3rem; }
+
+        /* ── SECTIONS ── */
+        section { padding: 5rem 1.5rem; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: .5rem; }
+        .section-header p { color: #888; max-width: 550px; margin: 0 auto; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* ── SERVICES ── */
+        #services { background: #16213e; }
+        .services-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+        }
+        .service-card {
+            background: #1a1a2e; border-radius: 12px; padding: 2rem; position: relative;
+            border-top: 3px solid transparent; transition: transform .3s, border-color .3s, box-shadow .3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px); border-top-color: #d4a843;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .service-icon {
+            width: 50px; height: 50px; border-radius: 10px;
+            background: rgba(212,168,67,0.1); display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1rem; color: #d4a843;
+        }
+        .service-card h3 { font-size: 1.2rem; margin-bottom: .6rem; font-family: 'Inter', sans-serif; font-weight: 600; }
+        .service-card p { color: #999; font-size: .9rem; line-height: 1.6; margin-bottom: 1rem; }
+        .service-link {
+            color: #d4a843; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: .3rem;
+            transition: gap .2s;
+        }
+        .service-link:hover { gap: .6rem; }
+
+        /* ── ABOUT ── */
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+        }
+        .about-text h2 { margin-bottom: 1rem; }
+        .about-text p { color: #999; margin-bottom: 1rem; font-size: .95rem; }
+        .about-visual {
+            background: linear-gradient(135deg, #16213e, #1a1a2e);
+            border-radius: 16px; aspect-ratio: 4/3; position: relative; overflow: hidden;
+            border: 1px solid rgba(212,168,67,0.1);
+        }
+        .about-visual svg { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); opacity: .15; }
+        .about-visual::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(22,33,62,0.8));
+        }
+
+        /* ── WHY US ── */
+        #why-us { background: #16213e; }
+        .why-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+        }
+        .why-card { text-align: center; padding: 1.5rem 1rem; }
+        .why-card .why-num {
+            font-family: 'Playfair Display', serif; font-size: 2rem; color: #d4a843;
+            margin-bottom: .3rem; display: block;
+        }
+        .why-card h3 { font-size: 1rem; margin-bottom: .5rem; font-family: 'Inter', sans-serif; font-weight: 600; }
+        .why-card p { color: #888; font-size: .85rem; }
+
+        /* ── CONTACT ── */
+        .contact-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; }
+        .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+        .form-group { display: flex; flex-direction: column; gap: .3rem; }
+        .form-group label { font-size: .85rem; color: #aaa; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea {
+            background: #16213e; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+            padding: .75rem 1rem; color: #fff; font-family: 'Inter', sans-serif; font-size: .9rem;
+            transition: border-color .2s, box-shadow .2s; outline: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #d4a843; box-shadow: 0 0 0 3px rgba(212,168,67,0.1);
+        }
+        .form-group input:invalid:not(:placeholder-shown), .form-group select:invalid:not([value=""]) {
+            border-color: #e74c3c;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group select option { background: #16213e; }
+        .btn-submit {
+            background: #d4a843; color: #1a1a2e; padding: .85rem; border: none; border-radius: 8px;
+            font-weight: 600; font-size: 1rem; cursor: pointer; margin-top: .5rem;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,168,67,0.3); }
+        .form-success {
+            text-align: center; padding: 3rem 1rem;
+        }
+        .form-success svg { margin-bottom: 1rem; color: #25d366; }
+        .form-success h3 { margin-bottom: .5rem; }
+        .form-success p { color: #888; }
+        .contact-info-card {
+            background: #16213e; border-radius: 16px; padding: 2rem; border: 1px solid rgba(212,168,67,0.1);
+        }
+        .contact-info-card h3 { font-size: 1.1rem; margin-bottom: 1.5rem; font-family: 'Inter', sans-serif; font-weight: 600; }
+        .info-item {
+            display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.3rem;
+        }
+        .info-icon {
+            width: 40px; height: 40px; border-radius: 8px; background: rgba(212,168,67,0.1);
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #d4a843;
+        }
+        .info-item p { font-size: .9rem; }
+        .info-item a { color: #d4a843; transition: color .2s; }
+        .info-item a:hover { color: #e6c36a; }
+        .info-item .label { font-size: .75rem; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: .15rem; }
+        .btn-wa-contact {
+            display: flex; align-items: center; justify-content: center; gap: .6rem;
+            width: 100%; background: #25d366; color: #fff; padding: .85rem; border-radius: 8px;
+            font-weight: 600; font-size: .95rem; margin-top: .5rem; border: none; cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-wa-contact:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.3); }
+        .hours {
+            margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: .8rem; color: #666; text-align: center;
+        }
+
+        /* ── FLOATING WHATSAPP ── */
+        .wa-float {
+            position: fixed; bottom: 24px; right: 24px; z-index: 900;
+            width: 60px; height: 60px; border-radius: 50%; background: #25d366;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+            transition: transform .2s; animation: pulse 2s infinite;
+        }
+        .wa-float:hover { transform: scale(1.1); animation: none; }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(37,211,102,0.4); }
+            50% { box-shadow: 0 4px 25px rgba(37,211,102,0.6), 0 0 0 10px rgba(37,211,102,0.1); }
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #0f0f23; padding: 3rem 1.5rem 1.5rem;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem;
+            max-width: 1100px; margin: 0 auto 2rem;
+        }
+        .footer-logo .moyo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem; color: #d4a843; }
+        .footer-logo .auto { font-size: .85rem; color: #888; letter-spacing: 2px; text-transform: uppercase; }
+        .footer-logo p { color: #666; font-size: .8rem; margin-top: .5rem; }
+        .footer-col h4 { color: #fff; font-size: .85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; font-family: 'Inter', sans-serif; font-weight: 600; }
+        .footer-col a { display: block; color: #666; font-size: .85rem; padding: .3rem 0; transition: color .2s; }
+        .footer-col a:hover { color: #d4a843; }
+        .footer-bottom {
+            max-width: 1100px; margin: 0 auto; padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+        }
+        .footer-bottom p { color: #555; font-size: .8rem; }
+        .footer-socials { display: flex; gap: 1rem; }
+        .footer-socials a { color: #555; transition: color .2s; }
+        .footer-socials a:hover { color: #d4a843; }
+
+        /* ── ANIMATIONS ── */
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        .fade-up:nth-child(2) { transition-delay: .1s; }
+        .fade-up:nth-child(3) { transition-delay: .2s; }
+        .fade-up:nth-child(4) { transition-delay: .3s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .mobile-menu { display: block; }
+            .services-grid { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-visual { display: none; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .hero-btns { flex-direction: column; align-items: center; }
+            .why-grid { grid-template-columns: 1fr; }
+            .trust-row { flex-direction: column; align-items: center; gap: .5rem; }
+            .wa-float { width: 50px; height: 50px; bottom: 16px; right: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+    <a href="#" class="nav-logo">
+        <span class="moyo">MOYO</span><span class="auto">AUTOMATION</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="nav-cta">Get a Free Quote</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+<div class="mobile-overlay" id="overlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#home" class="mobile-link">Home</a>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#why-us" class="mobile-link">Why Us</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+        <div class="hero-badge">Cape Town's Trusted Garage Door Experts</div>
+        <h1>Your Trusted <span>Garage Door</span> Experts in Cape Town</h1>
+        <p>Professional repairs, installations, and automation for residential and commercial properties. Fast, reliable, and affordable.</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn-gold">Get a Free Quote</a>
+            <a href="https://wa.me/27722181092?text=Hi%20Moyo%20Automation%2C%20I%27d%20like%20a%20free%20quote." class="btn-whatsapp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp Us
+            </a>
+        </div>
+        <div class="trust-row">
+            <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                Reg: 2023/663417/07
+            </span>
+            <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Est. 2022
+            </span>
+            <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Cape Town Wide
+            </span>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2>Our Services</h2>
+            <p>Comprehensive garage door and gate automation solutions for every property</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-up">
+                <div class="service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h3>Garage Door Repairs</h3>
+                <p>Expert repair for all door types — sectional, roll-up, and tip-up. Fast response times to get your door working again.</p>
+                <a href="#contact" class="service-link">Get a Quote <span>→</span></a>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v6"/></svg>
+                </div>
+                <h3>Garage Door Installations</h3>
+                <p>Professional installation of single, double, and custom-made garage doors. Quality materials and workmanship guaranteed.</p>
+                <a href="#contact" class="service-link">Get a Quote <span>→</span></a>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                </div>
+                <h3>Gate & Garage Automation</h3>
+                <p>Automate your swing or sliding gates and garage doors for convenient, secure access to your property.</p>
+                <a href="#contact" class="service-link">Get a Quote <span>→</span></a>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                </div>
+                <h3>Access Control</h3>
+                <p>Keypad entry systems, intercoms, and proximity card readers for enhanced property security.</p>
+                <a href="#contact" class="service-link">Get a Quote <span>→</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text fade-up">
+                <h2>About Moyo Automation</h2>
+                <p>Established in 2022, Moyo Automation has built a reputation as one of Cape Town's premier garage door and gate automation companies. We serve both residential and commercial clients across Cape Town and surrounding areas.</p>
+                <p>Our team of experienced technicians is committed to delivering exceptional service — from new installations to repairs and full automation systems. We believe in quality workmanship, transparent pricing, and treating every property as if it were our own.</p>
+            </div>
+            <div class="about-visual fade-up">
+                <svg width="300" height="250" viewBox="0 0 300 250" fill="none">
+                    <rect x="30" y="40" width="240" height="180" rx="4" stroke="#d4a843" stroke-width="2" fill="none"/>
+                    <line x1="150" y1="40" x2="150" y2="220" stroke="#d4a843" stroke-width="1.5" opacity=".5"/>
+                    <line x1="30" y1="130" x2="270" y2="130" stroke="#d4a843" stroke-width="1.5" opacity=".5"/>
+                    <rect x="55" y="60" width="80" height="55" rx="3" stroke="#d4a843" stroke-width="1" fill="none" opacity=".4"/>
+                    <rect x="165" y="60" width="80" height="55" rx="3" stroke="#d4a843" stroke-width="1" fill="none" opacity=".4"/>
+                    <rect x="55" y="145" width="80" height="55" rx="3" stroke="#d4a843" stroke-width="1" fill="none" opacity=".4"/>
+                    <rect x="165" y="145" width="80" height="55" rx="3" stroke="#d4a843" stroke-width="1" fill="none" opacity=".4"/>
+                    <circle cx="90" cy="87" r="8" stroke="#d4a843" stroke-width="1" fill="none" opacity=".3"/>
+                    <circle cx="205" cy="87" r="8" stroke="#d4a843" stroke-width="1" fill="none" opacity=".3"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section id="why-us">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2>Why Choose Moyo Automation</h2>
+            <p>Reliable service you can count on</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card fade-up">
+                <span class="why-num">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+                </span>
+                <h3>Licensed & Registered</h3>
+                <p>Fully registered business (2023/663417/07). You can trust us with your property.</p>
+            </div>
+            <div class="why-card fade-up">
+                <span class="why-num">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <h3>Fast Response</h3>
+                <p>We understand urgency. Quick callouts and efficient service to minimise disruption.</p>
+            </div>
+            <div class="why-card fade-up">
+                <span class="why-num">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </span>
+                <h3>Quality Guaranteed</h3>
+                <p>Premium materials and skilled technicians. Workmanship you can rely on.</p>
+            </div>
+            <div class="why-card fade-up">
+                <span class="why-num">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <h3>Cape Town Wide</h3>
+                <p>Serving the entire Cape Town metro area and surrounding suburbs.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2>Get Your Free Quote</h2>
+            <p>Contact us today for a no-obligation quote. We respond within 24 hours.</p>
+        </div>
+        <div class="contact-grid">
+            <form class="contact-form fade-up" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" placeholder="e.g. John Smith" required>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="you@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="072 000 0000" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service Needed *</label>
+                    <select id="service" name="service" required>
+                        <option value="">Select a service...</option>
+                        <option value="repair">Garage Door Repair</option>
+                        <option value="install">Garage Door Installation</option>
+                        <option value="automation">Gate & Garage Automation</option>
+                        <option value="access">Access Control</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Tell us about your requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Quote Request</button>
+            </form>
+            <div class="fade-up">
+                <div class="contact-info-card">
+                    <h3>Contact Details</h3>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        </div>
+                        <div>
+                            <p class="label">Phone</p>
+                            <p><a href="tel:0722181092">072 2181 092</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div>
+                            <p class="label">Email</p>
+                            <p><a href="mailto:contact@moyoautomation.co.za">contact@moyoautomation.co.za</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <p class="label">Location</p>
+                            <p>Cape Town, South Africa</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/27722181092?text=Hi%20Moyo%20Automation%2C%20I%27d%20like%20a%20free%20quote." class="btn-wa-contact">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Chat on WhatsApp
+                    </a>
+                    <div class="hours">
+                        Mon – Fri: 7:00 AM – 6:00 PM<br>
+                        Sat: 8:00 AM – 2:00 PM<br>
+                        Sun: Closed
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-logo">
+            <span class="moyo">MOYO</span> <span class="auto">AUTOMATION</span>
+            <p>Professional garage door repairs, installations, and automation services in Cape Town.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+            <h4>Services</h4>
+            <a href="#services">Door Repairs</a>
+            <a href="#services">Door Installation</a>
+            <a href="#services">Gate Automation</a>
+            <a href="#services">Access Control</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Moyo Automation. All rights reserved. Reg: 2023/663417/07</p>
+        <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="#" aria-label="X/Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+    </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/27722181092?text=Hi%20Moyo%20Automation%2C%20I%27d%20like%20a%20free%20quote." class="wa-float" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const overlay = document.getElementById('overlay');
+function toggleMenu() {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+    overlay.classList.toggle('show');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+}
+hamburger.addEventListener('click', toggleMenu);
+overlay.addEventListener('click', toggleMenu);
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+    if (mobileMenu.classList.contains('open')) toggleMenu();
+}));
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Form submit
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.innerHTML = `
+        <div class="form-success">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <h3>Quote Request Sent!</h3>
+            <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+            <a href="https://wa.me/27722181092?text=Hi%20Moyo%20Automation%2C%20I%20just%20submitted%20a%20quote%20request%20on%20your%20website." class="btn-whatsapp" style="display:inline-flex;margin-top:1.5rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Or WhatsApp us directly
+            </a>
+        </div>
+    `;
+});
+</script>
+</body>
+</html>
